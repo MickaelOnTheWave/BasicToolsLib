@@ -93,12 +93,14 @@ string CommandLineManager::GetParameterValue(const string &parameter) const
 
 unsigned long CommandLineManager::GetParameterValueAsUnsignedLong(const string &parameter)
 {
+    const std::string paramValue = GetParameterValue(parameter);
 #ifdef _WIN32
-    return _wtol(GetParameterValue(parameter).c_str());
+    const std::wstring convertedParam = StringTools::Utf8ToUnicode(paramValue);
+    return _wtol(convertedParam.c_str());
 #else
    char* end;
    const int base = 10;
-   return strtoul(GetParameterValue(parameter).c_str(), &end, base);
+   return strtoul(paramValue.c_str(), &end, base);
 #endif
 }
 
