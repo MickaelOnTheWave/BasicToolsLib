@@ -148,7 +148,7 @@ bool LinuxIsFolderEmpty(const wstring& name)
 bool FileTools::RemoveFolder(const std::string &folderName, const bool keepRootFolder)
 {
 #ifdef _MSC_VER
-   return WindowsRemoveFolder(folderName);
+   return WindowsRemoveFolder(StringTools::Utf8ToUnicode(folderName));
 #else
    return LinuxRemoveFolder(folderName, keepRootFolder);
 #endif
@@ -276,8 +276,9 @@ bool FileTools::CreateDummyFile(const string &name, const size_t fileSize, const
         return false;
 
 #ifdef _MSC_VER
+    const wstring wideName = StringTools::Utf8ToUnicode(name);
     FILE* file;
-    errno_t error = _wfopen_s(&file, name.c_str(), L"w");
+    errno_t error = _wfopen_s(&file, wideName.c_str(), L"w");
     if (error == 0)
 #else
     FILE* file = fopen(name.c_str(), "w");
