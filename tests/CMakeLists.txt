@@ -15,6 +15,4 @@ add_executable(BasicToolsTests ${sources})
 target_link_libraries(BasicToolsTests BasicToolsLib Catch2::Catch2WithMain)
 
 include(CTest)
-include(Catch)
-catch_discover_tests(BasicToolsTests)
 

@@ -22,4 +22,3 @@ if(BuildTests)
 endif(BuildTests)
 
 target_include_directories(BasicToolsLib PUBLIC "${includeDir}")
-
